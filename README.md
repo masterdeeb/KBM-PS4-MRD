@@ -99,7 +99,7 @@ Measured with the converter's own code on a simulated game with a 240 °/s top s
 So:
 
 - **Fine aim and tracking feel right**, once the game's turn test is done.
-- **Fast flicks can't match a PC.** The game won't turn faster than its top speed for any controller.
+- **Fast flicks can't exceed the game's cap.** The game won't turn faster than its top speed for any controller. Smoothing can now be set to **0 ms** (the game-frame interval remains the minimum), and the default **500 ms catch-up** queue preserves more of a fast flick instead of discarding it immediately. The camera still turns at or below the game's measured maximum; queued movement takes additional time to finish.
   Raise the game's own camera sensitivity to the maximum and turn off its "look acceleration" if it has
   one: that raises the cap, the only lever there is.
 - **Games with turn acceleration** (the view starts slow and speeds up while the stick is held) feel
@@ -177,7 +177,7 @@ Change them in the app's **Bindings** screen or in `/data/kbm/config.ini`.
 |---|---|
 | Home | Start, stop or restart the converter; the keyboard, mouse and DualShock 4 it took or turned off; mouse speed |
 | Bindings | Every button on a controller picture. Cross rebinds (press the key you want), Square adds one, Triangle clears, OPTIONS restores the default |
-| Mouse | Sensitivity, your mouse's DPI, up/down speed, smoothing, catch-up, dead zone (size and per axis), the game's frame rate, wheel step, mouse to every game; the mouse check; the game's measured curve and **Run turn test** |
+| Mouse | Sensitivity, your mouse's DPI, up/down speed, smoothing (0–100 ms), catch-up (default 500 ms), dead zone (size and per axis), the game's frame rate, wheel step, mouse to every game; the mouse check; the game's measured curve and **Run turn test** |
 | Tester | Press anything: the key lights on a keyboard picture, the mouse button on a mouse, and what it drives on a controller. Hold Circle to leave |
 | Devices | The USB devices taken, the controllers, a switch for looking for new keyboards and mice, and the converter's log |
 

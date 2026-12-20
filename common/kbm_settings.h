@@ -121,7 +121,7 @@ typedef struct {
   int min, max;
 } Param;
 static const Param PARAMS[S_COUNT] = {
-    {"stick_deadzone", 0, 90}, {"smoothing_ms", 4, 100},  {"wheel_ms", 10, 1000},
+    {"stick_deadzone", 0, 90}, {"smoothing_ms", 0, 100},  {"wheel_ms", 10, 1000},
     {"turn_off_controller", 0, 1}, {"rescan_seconds", 0, 60}, {"mouse_dpi", 100, 32000},
     {"cm_per_360", 1, 300},    {"vertical_percent", 10, 400}, {"carry_ms", 0, 2000},
     {"square_deadzone", 0, 1}, {"mouse_to_game", 0, 1}, {"game_fps", 20, 144},
@@ -352,7 +352,8 @@ static float kbm_push_for_rate(const Settings *s, float rate) {
 
 /* ---- the right stick from the mouse, one game frame at a time (the converter's mapping) ----
  * Mouse movement is owed to the view as an angle (debt, degrees). Each frame the stick pays it off within
- * smoothing_ms (at least one frame), no faster than the game's top speed, through the turn test's curve
+ * smoothing_ms (0 means no extra smoothing; the game-frame interval remains the minimum), no faster
+ * than the game's top speed, through the turn test's curve
  * turned around. Slower than the game's slowest turn (a game that jumps to a speed at the dead zone's
  * edge), the stick pulses the edge push for one frame at a time, so the average comes out right. What it
  * pays is worked out from the stick byte as the game reads it. */
@@ -391,6 +392,7 @@ static void kbm_stick_frame(const Settings *s, KbmStick *k, float cx, float cy, 
   k->dx += cx * dpc;
   k->dy += cy * dpc * (float)s->v[S_VERTICAL] / 100.0f;
   const float top = kbm_top_rate(s);
+  /* 0 ms is valid: one game frame is the practical minimum update interval. */
   float tau = s->v[S_SMOOTH] / 1000.0f;
   if (tau < fs) tau = fs;
   const float pEdge = s->v[S_DEADZONE] / 100.0f + 1.0f / 127.5f; /* the smallest push past the dead zone */
