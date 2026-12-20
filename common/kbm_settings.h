@@ -146,7 +146,7 @@ typedef struct {
 /* the defaults, in the file's own format. Until a turn test, the game is taken to turn 360 degrees a
  * second at full push, straight from the dead zone (27: PS2 Classics ignore under 25 %). */
 static const char DEFAULTS[] =
-    "cm_per_360=30\nmouse_dpi=1600\nvertical_percent=100\ncarry_ms=0\nsmoothing_ms=8\ngame_fps=60\n"
+    "cm_per_360=30\nmouse_dpi=1600\nvertical_percent=100\ncarry_ms=500\nsmoothing_ms=8\ngame_fps=60\n"
     "stick_deadzone=27\nsquare_deadzone=0\nturn_test=100:360\nwheel_ms=60\nturn_off_controller=1\n"
     "rescan_seconds=3\nmouse_to_game=0\ngame_mouse=CUSA00740,CUSA00737\n"
     "cross=Space\ncircle=Ctrl\ntriangle=E\nsquare=R\nl1=Q\nr1=F\nl2=Mouse2\nr2=Mouse1\nl3=Shift\nr3=Mouse3\n"
@@ -593,8 +593,8 @@ static int format_settings(const Settings *s, char *out, int size) {
                      "# up to the game's top turn speed (set the game's own stick sensitivity to its highest).\n"
                      "# cm_per_360: mouse travel for a full turn, as in PC games (Alt+PageUp / Alt+PageDown: 1 less\n"
                      "# / more). mouse_dpi: your mouse's real DPI. vertical_percent: up/down next to left/right.\n"
-                     "# carry_ms: movement faster than the game can turn is caught up within this long; the rest\n"
-                     "# is dropped. smoothing_ms: how long the view takes to catch up (higher = smoother, later).\n"
+                     "# carry_ms: fast-flick movement is queued and caught up within this long; excess is dropped.\n"
+                     "# smoothing_ms: extra response time (0 = fastest; the game-frame interval still applies).\n"
                      "# game_fps: the game's frame rate; the stick changes once a frame, so the game sees each step.\n"
                      "cm_per_360=%d\nmouse_dpi=%d\nvertical_percent=%d\ncarry_ms=%d\nsmoothing_ms=%d\ngame_fps=%d\n"
                      "# The game's stick, measured by the turn test (Alt+T in the game): stick_deadzone = the\n"

@@ -1504,7 +1504,7 @@ const Row ROWS[] = {
     {S_CM360, "Sensitivity", "cm of mouse per full turn", 1, 100, 1},
     {S_MOUSEDPI, "Mouse DPI", "your mouse's own DPI, not a speed", 100, 32000, 50},
     {S_VERTICAL, "Up / down speed", "% of left / right", 10, 400, 5},
-    {S_SMOOTH, "Smoothing", "ms extra response (0 = fastest)", 0, 100, 1},
+    {S_SMOOTH, "Smoothing", "ms to follow the mouse", 4, 100, 1},
     {S_CARRY, "Catch-up", "ms for fast flicks", 0, 2000, 25},
     {S_DEADZONE, "Dead zone", "% the game ignores", 0, 90, 1},
     {S_SQUARE, "Dead zone per axis", "for games that snap to 8 directions", 0, 1, 1},

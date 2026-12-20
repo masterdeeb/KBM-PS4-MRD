@@ -5,7 +5,7 @@ cmake_minimum_required(VERSION 3.20)
 project(kbm_app C CXX ASM)
 include($ENV{PS4_KIT}/ps4-kit.cmake)
 
-set(KBM_APP_VERSION "00.11" CACHE STRING "Version shown on screen")
+set(KBM_APP_VERSION "00.10" CACHE STRING "Version shown on screen")
 
 add_executable(kbm_app src/ps4_main.cpp src/app.cpp src/gfx.cpp)
 target_compile_features(kbm_app PRIVATE cxx_std_20)

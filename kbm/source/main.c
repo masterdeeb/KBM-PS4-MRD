@@ -23,7 +23,7 @@
  */
 #include "ps4.h"
 
-#define KBM_VERSION "00.11"
+#define KBM_VERSION "00.10"
 
 #define TICK_US 4000      /* pad data 250 times a second */
 #define NO_DEVICE_STOP_S 120 /* no keyboard and no mouse for this long: stop */
