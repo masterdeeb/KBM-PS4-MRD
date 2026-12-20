@@ -138,7 +138,7 @@ select { font: 500 14px var(--font-body); color: var(--fg); background: var(--pa
   <section class="panel" aria-label="Settings">
     <h2>Mouse to stick</h2>
     <div class="seg" role="group" aria-label="Mode">
-      <button type="button" id="modeAim" aria-pressed="true">Mouse aim (converter v00.09)</button>
+      <button type="button" id="modeAim" aria-pressed="true">Mouse aim (converter v00.11)</button>
       <button type="button" id="modeHand" aria-pressed="false">Hand: the mouse tilts the stick</button>
     </div>
     <div class="controls">
@@ -146,7 +146,8 @@ select { font: 500 14px var(--font-body); color: var(--fg); background: var(--pa
         <h2>Converter</h2>
         <div class="field"><label for="cm">Sensitivity</label><output id="cmOut"></output><input id="cm" type="range" min="2" max="80" step="1" value="30"><small>cm of mouse per full turn (mouse aim)</small></div>
         <div class="field"><label for="dpi">Mouse DPI</label><output id="dpiOut"></output><input id="dpi" type="range" min="400" max="6400" step="100" value="1600"><small>your mouse's real DPI</small></div>
-        <div class="field"><label for="smooth">Smoothing</label><output id="smoothOut"></output><input id="smooth" type="range" min="4" max="100" step="1" value="8"><small>ms (at least one frame)</small></div>
+        <div class="field"><label for="smooth">Smoothing</label><output id="smoothOut"></output><input id="smooth" type="range" min="0" max="100" step="1" value="8"><small>ms (0 = fastest; one game frame is the minimum)</small></div>
+        <div class="field"><label for="carry">Flick catch-up</label><output id="carryOut"></output><input id="carry" type="range" min="0" max="2000" step="25" value="500"><small>ms to preserve fast-flick movement after the game reaches its turn-rate cap</small></div>
         <div class="field"><label for="cfps">Stick frame rate</label><output id="cfpsOut"></output><input id="cfps" type="range" min="30" max="120" step="30" value="60"><small>game_fps: the stick changes once a frame</small></div>
         <label class="check"><input id="square" type="checkbox"><span>Dead zone per axis<small>square_deadzone: each axis compensated on its own</small></span></label>
         <label class="check"><input id="calibrated" type="checkbox" checked><span>Turn test done<small>the converter knows this game's dead zone (size and shape) and speeds</small></span></label>
@@ -333,7 +334,7 @@ function turnTestOf(g) {
 
 // ---------- state ----------
 const $ = id => document.getElementById(id);
-const S = { cm: 30, dpi: 1600, vertical: 100, carry: 0, smooth: 8, fps: 60, deadzone: 27, square: false, turn: [[100, 360]], curve: 1 };
+const S = { cm: 30, dpi: 1600, vertical: 100, carry: 500, smooth: 8, fps: 60, deadzone: 27, square: false, turn: [[100, 360]], curve: 1 };
 const G = { ...PRESETS.ps4 };
 const H = { tilt: 300, spring: 120 };
 let mode = 'aim', calibrated = true;
@@ -580,6 +581,7 @@ function bindRange(id, fmt, set) {
 bindRange('cm', v => `${v} cm`, v => { S.cm = v; });
 bindRange('dpi', v => `${v}`, v => { S.dpi = v; });
 bindRange('smooth', v => `${v} ms`, v => { S.smooth = v; });
+bindRange('carry', v => `${v} ms`, v => { S.carry = v; });
 bindRange('cfps', v => `${v} fps`, v => { S.fps = v; });
 bindRange('tilt', v => `${v}`, v => { H.tilt = v; });
 bindRange('spring', v => `${v} ms`, v => { H.spring = v; });

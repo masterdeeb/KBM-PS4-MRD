@@ -7,7 +7,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(dirname "$HERE")"
 source "$HOME/ps4-kit/toolchain/env.sh"
-VERSION="${KBM_APP_VERSION:-00.10}"
+VERSION="${KBM_APP_VERSION:-00.11}"
 B="$PSB/build/kbm-app"
 [ "${1:-}" = clean ] && rm -rf "$B"
 export PATH="$PSB/host-tools/bin:$PATH"
