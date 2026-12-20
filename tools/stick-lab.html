@@ -649,7 +649,7 @@ requestAnimationFrame(frame);
 
 // the converter port against its C test (frame_test.c, PS2-style game at 60 fps): returns view vs mouse
 window.stickLabSelfTest = () => {
-  const s = { cm: 30, dpi: 1600, vertical: 100, carry: 0, smooth: 8, fps: 60, deadzone: 25, square: true,
+  const s = { cm: 30, dpi: 1600, vertical: 100, carry: 500, smooth: 0, fps: 60, deadzone: 25, square: true,
     turn: [[27, 81], [55, 165], [74, 222], [100, 300]] };
   const g = { dz: 25, pow: 1, top: 300, fps: 60, axis: true, raw: true };
   const run = (move, secs, phase) => {
@@ -669,6 +669,7 @@ window.stickLabSelfTest = () => {
     slowSideways: run(() => [0.25, 0], 1.0, 0.0071),
     slowDiagonal: run(() => [0.3, 0.1], 1.0, 0.0033),
     medium: run(() => [2.0, 0.7], 0.5, 0.0101),
+    fastFlick: run(() => [47.24, 0], 0.1, 0.0071),
   };
 };
 })();
